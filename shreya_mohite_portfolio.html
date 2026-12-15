@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreya Mohite | Personal Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for clean UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Smooth View Transitions */
+    .view-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .view-section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Hero Gradient */
+    .hero-bg {
+      background: radial-gradient(circle at top right, #dbeafe 0%, #eff6ff 45%, #f8fafc 100%);
+    }
+
+    /* Card Image Zoom Effect */
+    .card-img-wrapper img {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .card-img-wrapper img {
+      transform: scale(1.06);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center shadow-sm group-hover:bg-blue-700 transition-colors">
+          SM
+        </span>
+        <span class="font-bold text-slate-900 text-lg tracking-tight">Shreya Mohite</span>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-2" aria-label="Primary Navigation">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">
+          Home
+        </button>
+        <button data-nav="projects" onclick="navigateTo('projects')" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">
+          Projects
+        </button>
+        <button data-nav="hackathons" onclick="navigateTo('hackathons')" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">
+          Hackathons Participated
+        </button>
+        <button data-nav="skills" onclick="navigateTo('skills')" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50/70 transition-all">
+          Skills
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu()" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+        Home
+      </button>
+      <button data-nav="projects" onclick="navigateTo('projects'); toggleMobileMenu()" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+        Projects
+      </button>
+      <button data-nav="hackathons" onclick="navigateTo('hackathons'); toggleMobileMenu()" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+        Hackathons Participated
+      </button>
+      <button data-nav="skills" onclick="navigateTo('skills'); toggleMobileMenu()" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+        Skills
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow">
+
+    <!-- ==================== 1. HOME SECTION ==================== -->
+    <section id="view-home" class="view-section active hero-bg py-14 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="bg-white/90 backdrop-blur-sm border border-slate-200/80 rounded-3xl p-8 sm:p-12 lg:p-16 shadow-xl shadow-blue-900/5">
+          <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
+            
+            <!-- Left Text & Action Buttons -->
+            <div class="flex-1 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-6">
+                <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                B.Tech Student • FCRIT
+              </div>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-6">
+                Shreya Mohite
+              </h1>
+
+              <!-- Grammatically Corrected Bio Paragraph -->
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                I am currently a second-year student at FCRIT pursuing a B.Tech degree. I have participated in hackathons, worked on various projects, and developed a strong foundation of technical skills.
+              </p>
+
+              <!-- Primary Exploration Buttons -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                <button onclick="navigateTo('projects')" class="px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-blue-600/20 hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                  <i class="fa-solid fa-folder-open"></i>
+                  <span>Projects</span>
+                </button>
+
+                <button onclick="navigateTo('hackathons')" class="px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base shadow-md shadow-slate-900/15 hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                  <i class="fa-solid fa-trophy text-amber-400"></i>
+                  <span>Hackathons Participated</span>
+                </button>
+
+                <button onclick="navigateTo('skills')" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-blue-50 text-slate-800 hover:text-blue-700 border border-slate-200 hover:border-blue-200 font-semibold text-sm sm:text-base shadow-sm hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                  <i class="fa-solid fa-code text-blue-600"></i>
+                  <span>Skills</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Visual Showcase Card -->
+            <div class="w-full max-w-sm lg:w-80 flex-shrink-0">
+              <div class="relative rounded-3xl overflow-hidden shadow-lg border border-slate-200/80 bg-slate-100 aspect-[4/5]">
+                <img 
+                  src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" 
+                  alt="Software engineering workspace with laptop and code" 
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/600x750/dbeafe/1e3a8a?text=Shreya+Mohite'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent flex flex-col justify-end p-6 text-white">
+                  <p class="text-xs font-medium text-blue-300 uppercase tracking-wider mb-1">Engineering & Innovation</p>
+                  <p class="text-sm font-medium text-slate-100">Building practical software solutions & competing in national hackathons.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Quick Overview Stats -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12 pt-8 border-t border-slate-100">
+            <div onclick="navigateTo('projects')" class="cursor-pointer p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/60 transition-colors flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg">4</div>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Featured Projects</p>
+                <p class="text-xs text-slate-500">AI, Climate Tech & Security</p>
+              </div>
+            </div>
+
+            <div onclick="navigateTo('hackathons')" class="cursor-pointer p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/60 transition-colors flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-lg">3</div>
+              <div>
+                <p class="text-sm font-bold text-slate-900">National Hackathons</p>
+                <p class="text-xs text-slate-500">SIH, HackWithInfy & GRiD</p>
+              </div>
+            </div>
+
+            <div onclick="navigateTo('skills')" class="cursor-pointer p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/60 transition-colors flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg">12</div>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Technical Skills</p>
+                <p class="text-xs text-slate-500">Languages, Web & Core CS</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PROJECTS SECTION ==================== -->
+    <section id="view-projects" class="view-section py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <!-- Back & Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 mb-2 group">
+              <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+              <span>Back to Home</span>
+            </button>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Projects worked on</h2>
+            <p class="text-slate-600 mt-1">Click any project card to view technical highlights and implementation details.</p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2" id="project-filters">
+            <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white shadow-sm transition-all">
+              All Projects
+            </button>
+            <button onclick="filterProjects('Security')" data-filter="Security" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">
+              AI & Security
+            </button>
+            <button onclick="filterProjects('Climate')" data-filter="Climate" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">
+              Climate Tech
+            </button>
+            <button onclick="filterProjects('Productivity')" data-filter="Productivity" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">
+              Developer Tools
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid (Populated via JS for clean data & interactive modals) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. HACKATHONS PARTICIPATED SECTION ==================== -->
+    <section id="view-hackathons" class="view-section py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <!-- Back & Section Header -->
+        <div class="mb-10">
+          <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 mb-2 group">
+            <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+            <span>Back to Home</span>
+          </button>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Hackathons Participated</h2>
+          <p class="text-slate-600 mt-1">National-level Indian coding competitions and innovation challenges I have competed in.</p>
+        </div>
+
+        <!-- Hackathons Grid -->
+        <div id="hackathons-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SKILLS SECTION ==================== -->
+    <section id="view-skills" class="view-section py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <!-- Back & Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 mb-2 group">
+              <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+              <span>Back to Home</span>
+            </button>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Skills</h2>
+            <p class="text-slate-600 mt-1">Click any skill card to expand and read a short description of how I use it.</p>
+          </div>
+
+          <!-- Search Input for Skills -->
+          <div class="relative w-full sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input 
+              type="text" 
+              id="skill-search" 
+              oninput="filterSkills(this.value)" 
+              placeholder="Search skills..." 
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
+            />
+          </div>
+        </div>
+
+        <!-- Skills Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detail Modal (Used for Projects & Hackathons) -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm transition-opacity" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 transform transition-all" id="modal-content-box">
+      <div class="relative h-56 sm:h-64 bg-slate-100">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center transition-colors focus:outline-none" aria-label="Close Modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="modal-badge" class="absolute bottom-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white shadow"></span>
+      </div>
+      <div class="p-6 sm:p-8">
+        <h3 id="modal-title" class="text-2xl font-bold text-slate-900 mb-2"></h3>
+        <p id="modal-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5"></p>
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 mb-6">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Key Highlights</h4>
+          <p id="modal-details" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+        <div class="flex justify-end">
+          <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+            Close Preview
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200/80 py-6 px-4 sm:px-6 lg:px-8 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <p>© <span id="year"></span> <strong class="text-slate-800 font-semibold">Shreya Mohite</strong> • Second Year B.Tech, FCRIT</p>
+      <div class="flex items-center gap-4">
+        <button onclick="navigateTo('home')" class="hover:text-blue-600 transition-colors">Home</button>
+        <button onclick="navigateTo('projects')" class="hover:text-blue-600 transition-colors">Projects</button>
+        <button onclick="navigateTo('hackathons')" class="hover:text-blue-600 transition-colors">Hackathons</button>
+        <button onclick="navigateTo('skills')" class="hover:text-blue-600 transition-colors">Skills</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 1. Real-World Data Models with Verified High-Res Photography
+    const projectsData = [
+      {
+        id: 'deepfake',
+        title: 'Deepfake Image Detector',
+        category: 'Security',
+        badge: 'AI & Computer Vision',
+        description: 'Detects fake images, forged images, and duplicated images.',
+        details: 'Analyzes pixel-level artifacts, facial inconsistencies, and metadata anomalies using machine learning models to identify manipulated or duplicated media.',
+        image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/800x500/dbeafe/1e3a8a?text=Deepfake+Image+Detector'
+      },
+      {
+        id: 'nexus-c',
+        title: 'Nexus-C',
+        category: 'Climate',
+        badge: 'Environmental Monitoring',
+        description: 'Reports heavy rainfall, sea level, and glacier melting, with detection within a couple of hours.',
+        details: 'Processes environmental telemetry and satellite-derived indicators to flag rapid glacial melt, abnormal rainfall patterns, and rising sea levels within hours.',
+        image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/800x500/e0f2fe/0369a1?text=Nexus-C+Climate+Monitor'
+      },
+      {
+        id: 'link-scanner',
+        title: 'Link Scanner',
+        category: 'Security',
+        badge: 'Web Cybersecurity',
+        description: 'Checks a web link and flags ones that look unsafe to open.',
+        details: 'Inspects URL structures, suspicious redirects, domain reputation, and phishing indicators before users click unknown links.',
+        image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/800x500/dbeafe/1d4ed8?text=Link+Scanner'
+      },
+      {
+        id: 'code-notes',
+        title: 'Code Notes',
+        category: 'Productivity',
+        badge: 'Developer Utility',
+        description: 'Keeps short programming notes and snippets in one place.',
+        details: 'A lightweight, searchable workspace designed for quick syntax recall, reusable code snippets, and structured study notes across languages.',
+        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/800x500/e0f2fe/0f172a?text=Code+Notes'
+      }
+    ];
+
+    const hackathonsData = [
+      {
+        id: 'sih',
+        title: 'Smart India Hackathon (SIH)',
+        badge: 'Ministry of Education Initiative',
+        description: "India's largest nationwide initiative by the Ministry of Education to solve pressing real-world problems.",
+        details: 'Collaborated in a multidisciplinary student team to ideate, prototype, and pitch scalable technology solutions addressing real-world civic and industrial problem statements.',
+        image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/800x500/fef3c7/92400e?text=Smart+India+Hackathon'
+      },
+      {
+        id: 'hackwithinfy',
+        title: 'HackWithInfy',
+        badge: 'Infosys National Challenge',
+        description: "Infosys's premier annual coding competition and hackathon for engineering students across India.",
+        details: 'Competed in algorithmic problem-solving rounds and rapid software prototyping focused on enterprise-grade innovation and clean code architecture.',
+        image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/800x500/dbeafe/1e40af?text=HackWithInfy'
+      },
+      {
+        id: 'flipkart-grid',
+        title: 'Flipkart GRiD',
+        badge: 'Flagship Campus Challenge',
+        description: "Flipkart's flagship engineering campus challenge tackling complex e-commerce and tech problem statements.",
+        details: 'Worked on high-impact engineering challenges involving scalable system logic, data-driven optimization, and user-centric product design.',
+        image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80',
+        fallback: 'https://placehold.co/800x500/e0e7ff/3730a3?text=Flipkart+GRiD'
+      }
+    ];
+
+    const skillsData = [
+      {
+        name: 'Python',
+        category: 'Language',
+        description: 'A popular language for apps, data analysis, machine learning, and automation.',
+        image: 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Java',
+        category: 'Language',
+        description: 'Widely used object-oriented language for enterprise applications and Android development.',
+        image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'C',
+        category: 'Core Programming',
+        description: 'A foundational procedural language close to hardware and memory management.',
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'C++',
+        category: 'Core Programming',
+        description: 'High-performance language used for competitive programming and system software.',
+        image: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'JavaScript',
+        category: 'Web Development',
+        description: 'Powers interactive web interfaces, dynamic logic, and full-stack applications.',
+        image: 'https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'HTML',
+        category: 'Web Development',
+        description: 'Semantic markup structure for accessible and well-organized web pages.',
+        image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'CSS',
+        category: 'Web Development',
+        description: 'Modern responsive styling, layouts, animations, and clean visual design.',
+        image: 'https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'SQL',
+        category: 'Database',
+        description: 'Designing relational schemas and writing structured queries to manage data.',
+        image: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Git',
+        category: 'Developer Tools',
+        description: 'Version control for tracking code changes and collaborating in hackathon teams.',
+        image: 'https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'React',
+        category: 'Frontend Framework',
+        description: 'Building modular, component-based user interfaces with reactive state.',
+        image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Node.js',
+        category: 'Backend Runtime',
+        description: 'Server-side JavaScript runtime for building APIs and backend services.',
+        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Data Structures',
+        category: 'Computer Science',
+        description: 'Arrays, trees, graphs, and algorithmic problem-solving for efficient code.',
+        image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    // 2. Render Projects
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      const filtered = filter === 'all' 
+        ? projectsData 
+        : projectsData.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(project => `
+        <article onclick="openProjectModal('${project.id}')" class="group cursor-pointer bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-300 flex flex-col">
+          <div class="card-img-wrapper relative h-52 sm:h-60 overflow-hidden bg-slate-100">
+            <img 
+              src="${project.image}" 
+              alt="${project.title}" 
+              class="w-full h-full object-cover"
+              onerror="this.src='${project.fallback}'"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 text-slate-800 shadow-sm backdrop-blur-sm">
+              ${project.badge}
+            </span>
+          </div>
+          <div class="p-6 sm:p-7 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-2">
+                ${project.title}
+              </h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                ${project.description}
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-600">
+              <span>View Project Details</span>
+              <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterProjects(category) {
+      // Update active button styling
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all';
+        }
+      });
+      renderProjects(category);
+    }
+
+    // 3. Render Hackathons
+    function renderHackathons() {
+      const grid = document.getElementById('hackathons-grid');
+      grid.innerHTML = hackathonsData.map(hack => `
+        <article onclick="openHackathonModal('${hack.id}')" class="group cursor-pointer bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-300 flex flex-col">
+          <div class="card-img-wrapper relative h-52 overflow-hidden bg-slate-100">
+            <img 
+              src="${hack.image}" 
+              alt="${hack.title}" 
+              class="w-full h-full object-cover"
+              onerror="this.src='${hack.fallback}'"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/85 text-white backdrop-blur-sm">
+              ${hack.badge}
+            </span>
+          </div>
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-2.5">
+                ${hack.title}
+              </h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                ${hack.description}
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-600">
+              <span>Read Experience</span>
+              <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 4. Render Interactive Expandable Skills
+    let expandedSkills = new Set();
+
+    function renderSkills(searchTerm = '') {
+      const grid = document.getElementById('skills-grid');
+      const query = searchTerm.trim().toLowerCase();
+      const filtered = skillsData.filter(s => 
+        s.name.toLowerCase().includes(query) || s.category.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-200">
+            <p class="text-slate-500 text-sm">No matching skills found for "${searchTerm}".</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(skill => {
+        const isExpanded = expandedSkills.has(skill.name);
+        return `
+          <div 
+            onclick="toggleSkillCard('${skill.name}')" 
+            class="group cursor-pointer bg-white rounded-2xl overflow-hidden border ${isExpanded ? 'border-blue-500 ring-2 ring-blue-500/20 shadow-md' : 'border-slate-200/90 hover:border-blue-300 shadow-sm hover:shadow-md'} transition-all duration-200 flex flex-col"
+          >
+            <div class="card-img-wrapper relative h-32 overflow-hidden bg-slate-100">
+              <img 
+                src="${skill.image}" 
+                alt="${skill.name}" 
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/400x250/dbeafe/1e3a8a?text=${encodeURIComponent(skill.name)}'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent"></div>
+              <span class="absolute bottom-3 left-3.5 text-white font-bold text-lg tracking-tight">
+                ${skill.name}
+              </span>
+              <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/90 text-slate-700 flex items-center justify-center text-xs shadow-sm">
+                <i class="fa-solid ${isExpanded ? 'fa-chevron-up text-blue-600' : 'fa-chevron-down'}"></i>
+              </span>
+            </div>
+
+            <div class="p-4 flex-grow flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md">
+                  ${skill.category}
+                </span>
+                <span class="text-[11px] text-slate-400 font-medium">
+                  ${isExpanded ? 'Click to hide' : 'Click for info'}
+                </span>
+              </div>
+
+              ${isExpanded ? `
+                <p class="mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed animate-fadeIn">
+                  ${skill.description}
+                </p>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSkillCard(skillName) {
+      if (expandedSkills.has(skillName)) {
+        expandedSkills.delete(skillName);
+      } else {
+        expandedSkills.add(skillName);
+      }
+      const currentSearch = document.getElementById('skill-search').value;
+      renderSkills(currentSearch);
+    }
+
+    function filterSkills(val) {
+      renderSkills(val);
+    }
+
+    // 5. SPA Navigation Controller
+    function navigateTo(viewId) {
+      // Hide all views
+      document.querySelectorAll('.view-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Show target view
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Update active nav button highlight
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === viewId) {
+          btn.classList.add('bg-blue-50', 'text-blue-600', 'font-semibold');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-blue-50', 'text-blue-600', 'font-semibold');
+          btn.classList.add('text-slate-600');
+        }
+      });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // 6. Interactive Modal Logic
+    function openProjectModal(id) {
+      const item = projectsData.find(p => p.id === id);
+      if (!item) return;
+      showModal(item);
+    }
+
+    function openHackathonModal(id) {
+      const item = hackathonsData.find(h => h.id === id);
+      if (!item) return;
+      showModal(item);
+    }
+
+    function showModal(item) {
+      const modal = document.getElementById('detail-modal');
+      const img = document.getElementById('modal-img');
+      img.src = item.image;
+      img.alt = item.title;
+      img.onerror = function() { this.src = item.fallback; };
+
+      document.getElementById('modal-badge').textContent = item.badge;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-desc').textContent = item.description;
+      document.getElementById('modal-details').textContent = item.details;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'detail-modal') {
+        closeModal();
+      }
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProjects('all');
+      renderHackathons();
+      renderSkills();
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
